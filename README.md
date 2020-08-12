@@ -1,24 +1,44 @@
 # bokaNu
 
-Multi-asset booking platform. Book rooms, desks, equipment — anything.
+> Multi-asset booking platform. Book rooms, desks, equipment, vehicles — anything.
 
-## idea
+No login needed. Just pick, click, book.
 
-- small company we are at has no system for booking meeting rooms + projectors
-- everything on a whiteboard that keeps getting erased
-- want something simple that does not need login
-- just pick an asset, pick a time, type your name, done
+## Stack
 
-## stack
+- **Backend:** Node.js + Express
+- **Views:** EJS + Bootstrap 4
+- **Database:** MongoDB + Mongoose
+- **Calendar:** FullCalendar 3 + jQuery
 
-- node + express
-- ejs templates
-- mongodb
-- bootstrap 4
+## Features
 
-## todo
+- 📋 Asset listing with type badges (room, desk, equipment, vehicle, parking)
+- 📅 Calendar view with weekly/monthly/daily modes
+- 🔍 Availability checker per asset per day
+- ✅ Booking form with duration selection
+- 🚫 Double-booking prevention (DB-level unique index)
+- 🌱 Seed script with 15 sample assets
 
-- [x] basic express server
-- [ ] add asset types
-- [ ] calendar view
-- [ ] recurring bookings
+## API
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | /api/assets | List all assets |
+| POST | /api/assets | Create an asset |
+| GET | /api/bookings | List bookings (filter: ?asset=, ?date=) |
+| POST | /api/bookings | Create a booking |
+| DELETE | /api/bookings/:id | Cancel a booking |
+| GET | /api/availability | Availability for a day (?date=, ?type=) |
+
+## Quick Start
+
+```bash
+npm install
+npm run seed
+npm run dev
+```
+
+## License
+
+MIT
