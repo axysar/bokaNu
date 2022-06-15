@@ -1,43 +1,36 @@
 # bokaNu
 
-> Multi-asset booking platform. Book rooms, desks, equipment, vehicles — anything.
-
-No login needed. Just pick, click, book.
+> Multi-asset booking platform. No login, no fuss.
 
 ## Stack
 
-- **Backend:** Node.js + Express
-- **Views:** EJS + Bootstrap 4
-- **Database:** MongoDB + Mongoose
-- **Calendar:** FullCalendar 3 + jQuery
+| Layer | Tech |
+|-------|------|
+| Backend | Node.js + Express |
+| Frontend | React 17 (CRA) + React Router v5 |
+| Database | MongoDB + Mongoose |
+| Calendar | FullCalendar 3 (legacy view) |
+| Styling | Custom CSS |
 
 ## Features
 
-- 📋 Asset listing with type badges (room, desk, equipment, vehicle, parking)
-- 📅 Calendar view with weekly/monthly/daily modes
-- 🔍 Availability checker per asset per day
-- ✅ Booking form with duration selection
-- 🚫 Double-booking prevention (DB-level unique index)
-- 🌱 Seed script with 15 sample assets
+- 🏢 Multi-type assets (rooms, desks, equipment, vehicles, parking)
+- 📅 Weekly timeline view
+- 🔍 Type-based filtering
+- ✅ One-click booking — no auth required
+- 🚫 Double-booking prevention
+- ❌ Booking cancellation
 
 ## API
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | /api/assets | List all assets |
-| POST | /api/assets | Create an asset |
-| GET | /api/bookings | List bookings (filter: ?asset=, ?date=) |
-| POST | /api/bookings | Create a booking |
-| DELETE | /api/bookings/:id | Cancel a booking |
-| GET | /api/availability | Availability for a day (?date=, ?type=) |
-
-## Quick Start
-
-```bash
-npm install
-npm run seed
-npm run dev
-```
+| GET | /api/assets | List assets (filter: ?type=) |
+| POST | /api/assets | Create asset |
+| GET | /api/bookings | List bookings |
+| POST | /api/bookings | Book an asset |
+| DELETE | /api/bookings/:id | Cancel booking |
+| GET | /api/availability | Day availability |
 
 ## License
 
