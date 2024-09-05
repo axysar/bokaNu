@@ -6,7 +6,7 @@ const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
   title: 'bokaNu — Book Anything',
-  description: 'Multi-asset booking platform. No login, no fuss.',
+  description: 'Multi-asset booking platform. Rooms, desks, equipment, vehicles. No login needed.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -18,10 +18,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <a href="/" className="font-extrabold text-xl tracking-tight">
               boka<span className="text-brand-600">Nu</span>
             </a>
-            <div className="flex items-center gap-6 text-sm">
+            <div className="flex items-center gap-6 text-sm font-medium">
               <a href="/" className="text-gray-500 hover:text-gray-900 transition-colors">Assets</a>
               <a href="/bookings" className="text-gray-500 hover:text-gray-900 transition-colors">Bookings</a>
               <a href="/calendar" className="text-gray-500 hover:text-gray-900 transition-colors">Calendar</a>
+              <a href="/stats" className="text-gray-500 hover:text-gray-900 transition-colors">Stats</a>
             </div>
           </div>
         </nav>
