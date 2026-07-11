@@ -1,70 +1,89 @@
 'use client';
 
-import { ASSETS, TYPE_CONFIG, AssetType } from '@/lib/data';
-import { MOCK_BOOKINGS } from '@/lib/bookings';
+import { ASSETS, AssetType, TYPE_CONFIG, formatDuration, todayISO } from '@/lib/data';
+import { useBookings } from '@/hooks/useBookings';
 
-function StatCard({ label, value, sub }: { label: string; value: string; sub?: string }) {
+function StatBlock({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
-      <div className="text-sm text-gray-500 font-medium">{label}</div>
-      <div className="text-3xl font-bold mt-1.5 text-gray-900">{value}</div>
-      {sub && <div className="text-xs text-gray-400 mt-1">{sub}</div>}
+    <div className="rounded-2xl bg-white/85 p-6 shadow-soft ring-1 ring-ink-100">
+      <div className="text-sm font-medium text-ink-600">{label}</div>
+      <div className="mt-1.5 font-display text-3xl font-semibold text-ink-900">{value}</div>
+      {sub ? <div className="mt-1 text-xs text-ink-600/70">{sub}</div> : null}
     </div>
   );
 }
 
 export default function StatsPage() {
+  const { bookings, ready } = useBookings();
+  const today = todayISO();
   const totalAssets = ASSETS.length;
-  const totalBookings = MOCK_BOOKINGS.length;
+  const totalBookings = bookings.length;
+  const todayCount = bookings.filter((b) => b.date === today).length;
 
   const typeGroups = ASSETS.reduce<Record<string, number>>((acc, a) => {
     acc[a.type] = (acc[a.type] || 0) + 1;
     return acc;
   }, {});
 
-  const bookingsByType = MOCK_BOOKINGS.reduce<Record<string, number>>((acc, b) => {
+  const bookingsByType = bookings.reduce<Record<string, number>>((acc, b) => {
     const asset = ASSETS.find((a) => a.id === b.assetId);
     if (asset) acc[asset.type] = (acc[asset.type] || 0) + 1;
     return acc;
   }, {});
 
-  const avgDuration = Math.round(
-    MOCK_BOOKINGS.reduce((sum, b) => sum + b.duration, 0) / MOCK_BOOKINGS.length
-  );
+  const avgDuration =
+    totalBookings === 0
+      ? 0
+      : Math.round(bookings.reduce((sum, b) => sum + b.duration, 0) / totalBookings);
 
   return (
     <>
-      <h1 className="text-3xl font-bold">Stats</h1>
-      <p className="text-gray-500 mt-1 mb-8">Overview of all assets and bookings.</p>
+      <h1 className="font-display text-3xl font-semibold text-ink-900">Stats</h1>
+      <p className="mt-1 mb-8 text-ink-600">
+        A quiet pulse check — what’s actually being reserved, not vanity badges.
+      </p>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
-        <StatCard label="Total Assets" value={String(totalAssets)} />
-        <StatCard label="Total Bookings" value={String(totalBookings)} />
-        <StatCard label="Avg Duration" value={`${avgDuration}m`} />
-        <StatCard label="Asset Types" value={String(Object.keys(typeGroups).length)} />
-      </div>
+      {!ready ? (
+        <p className="py-16 text-center text-ink-600">Loading…</p>
+      ) : (
+        <>
+          <div className="mb-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <StatBlock label="Assets" value={String(totalAssets)} />
+            <StatBlock label="Bookings stored" value={String(totalBookings)} sub="Local to this browser" />
+            <StatBlock label="Today" value={String(todayCount)} sub="Starting on this date" />
+            <StatBlock label="Avg duration" value={formatDuration(avgDuration || 0)} />
+          </div>
 
-      <h2 className="text-xl font-bold mb-4">By Type</h2>
-      <div className="space-y-3">
-        {Object.entries(typeGroups).map(([type, count]) => {
-          const tc = TYPE_CONFIG[type as AssetType];
-          const bookCount = bookingsByType[type] || 0;
-          const pct = totalBookings > 0 ? Math.round((bookCount / totalBookings) * 100) : 0;
-          return (
-            <div key={type} className="bg-white rounded-2xl border border-gray-100 px-6 py-4 shadow-sm">
-              <div className="flex items-center justify-between mb-2">
-                <span className={`font-semibold ${tc.color}`}>{tc.label}</span>
-                <span className="text-sm text-gray-500">{count} assets · {bookCount} bookings</span>
-              </div>
-              <div className="w-full bg-gray-100 rounded-full h-2">
-                <div className="bg-brand-500 h-2 rounded-full transition-all duration-500"
-                     style={{ width: `${pct}%` }} />
-              </div>
-              <div className="text-xs text-gray-400 mt-1">{pct}% of bookings</div>
-            </div>
-          );
-        })}
-      </div>
+          <h2 className="mb-4 font-display text-xl font-semibold text-ink-900">Demand by type</h2>
+          <div className="space-y-3">
+            {Object.entries(typeGroups).map(([type, count]) => {
+              const tc = TYPE_CONFIG[type as AssetType];
+              const bookCount = bookingsByType[type] || 0;
+              const pct = totalBookings > 0 ? Math.round((bookCount / totalBookings) * 100) : 0;
+              return (
+                <div
+                  key={type}
+                  className="rounded-2xl bg-white/85 px-6 py-4 shadow-soft ring-1 ring-ink-100"
+                >
+                  <div className="mb-2 flex items-center justify-between">
+                    <span className={`font-semibold ${tc.color}`}>{tc.label}</span>
+                    <span className="text-sm text-ink-600">
+                      {count} assets · {bookCount} bookings
+                    </span>
+                  </div>
+                  <div className="h-2 w-full rounded-full bg-mist-100">
+                    <div
+                      className="h-2 rounded-full bg-pine-600 transition-all duration-500"
+                      style={{ width: `${pct}%` }}
+                    />
+                  </div>
+                  <div className="mt-1 text-xs text-ink-600/70">{pct}% of bookings</div>
+                </div>
+              );
+            })}
+          </div>
+        </>
+      )}
     </>
   );
 }
