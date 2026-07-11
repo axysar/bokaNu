@@ -1,6 +1,6 @@
 'use client';
 
-import { FormEvent, useMemo, useState } from 'react';
+import { FormEvent, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import {
@@ -12,7 +12,14 @@ import {
   TYPE_CONFIG,
 } from '@/lib/data';
 import { AssetMark } from '@/components/AssetMark';
+import { Button } from '@/components/Button';
+import { InlineAlert } from '@/components/States';
 import { useBookings } from '@/hooks/useBookings';
+
+const NAME_KEY = 'bokanu-display-name';
+
+const fieldClass =
+  'w-full rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-bg-accent)] px-4 py-2.5 text-sm transition focus:border-pine-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pine-200';
 
 export default function BookPage() {
   const params = useParams();
@@ -29,6 +36,11 @@ export default function BookPage() {
   const [booked, setBooked] = useState(false);
   const [error, setError] = useState('');
 
+  useEffect(() => {
+    const saved = localStorage.getItem(NAME_KEY);
+    if (saved) setName(saved);
+  }, []);
+
   const conflicts = useMemo(() => {
     if (!asset) return [];
     return findConflicts(bookings, asset.id, date, time, Number(duration));
@@ -44,10 +56,13 @@ export default function BookPage() {
   if (!asset) {
     return (
       <div className="py-20 text-center">
-        <p className="font-display text-2xl text-ink-600">That asset isn’t here.</p>
-        <Link href="/" className="mt-4 inline-block text-pine-700 underline-offset-4 hover:underline">
-          Back to assets
-        </Link>
+        <p className="font-display text-2xl text-[var(--color-text-muted)]">That asset isn’t on this board.</p>
+        <p className="mt-2 text-sm text-[var(--color-text-muted)]">It may have been removed, or the link is wrong.</p>
+        <div className="mt-6">
+          <Link href="/">
+            <Button>Back to assets</Button>
+          </Link>
+        </div>
       </div>
     );
   }
@@ -58,20 +73,22 @@ export default function BookPage() {
     e.preventDefault();
     setError('');
     if (!name.trim()) {
-      setError('Please leave a name so others know who booked it.');
+      setError('Add your name so colleagues know who booked it.');
       return;
     }
     if (date < minDate) {
-      setError('Past dates can’t be booked — pick today or later.');
+      setError('Past dates can’t be booked. Pick today or a later day.');
       return;
     }
     if (conflicts.length > 0) {
-      setError('That slot overlaps an existing booking. Pick another time.');
+      setError('That slot overlaps an existing booking. Choose another time.');
       return;
     }
+    const trimmed = name.trim();
+    localStorage.setItem(NAME_KEY, trimmed);
     addBooking({
       assetId: asset.id,
-      bookedBy: name.trim(),
+      bookedBy: trimmed,
       date,
       startTime: time,
       duration: Number(duration),
@@ -82,28 +99,18 @@ export default function BookPage() {
 
   if (booked) {
     return (
-      <div className="mx-auto mt-16 max-w-md animate-rise rounded-2xl bg-white/90 p-10 text-center shadow-soft ring-1 ring-ink-100">
-        <p className="font-display text-3xl font-semibold text-pine-800">It’s yours.</p>
-        <p className="mt-3 text-ink-600 leading-relaxed">
-          <strong className="text-ink-900">{asset.name}</strong> is reserved for{' '}
-          <strong className="text-ink-900">{name}</strong> on {formatFriendlyDate(date)} at {time} (
+      <div className="mx-auto mt-16 max-w-md animate-rise rounded-[var(--radius-lg)] bg-[var(--color-surface)] p-10 text-center shadow-[var(--shadow-soft)] ring-1 ring-[var(--color-border)]">
+        <p className="font-display text-3xl font-semibold text-pine-800">It’s on the board.</p>
+        <p className="mt-3 leading-relaxed text-[var(--color-text-muted)]">
+          <strong className="text-[var(--color-text)]">{asset.name}</strong> is reserved for{' '}
+          <strong className="text-[var(--color-text)]">{name}</strong> on {formatFriendlyDate(date)} at {time} (
           {formatDuration(Number(duration))}).
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
-          <button
-            type="button"
-            onClick={() => router.push('/bookings')}
-            className="rounded-xl bg-pine-800 px-5 py-2.5 text-sm font-semibold text-mist-50 hover:bg-pine-700"
-          >
-            See all bookings
-          </button>
-          <button
-            type="button"
-            onClick={() => router.push('/')}
-            className="rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-ink-800 ring-1 ring-ink-100 hover:ring-pine-300"
-          >
-            Browse more
-          </button>
+          <Button onClick={() => router.push('/bookings')}>See all bookings</Button>
+          <Button variant="secondary" onClick={() => router.push('/')}>
+            Book another
+          </Button>
         </div>
       </div>
     );
@@ -115,13 +122,13 @@ export default function BookPage() {
         <div className="mb-6 flex items-center gap-4">
           <AssetMark asset={asset} size="lg" />
           <div>
-            <h1 className="font-display text-3xl font-semibold text-ink-900">{asset.name}</h1>
-            <p className="mt-1 text-sm text-ink-600">
+            <h1 className="font-display text-3xl font-semibold text-[var(--color-text)]">{asset.name}</h1>
+            <p className="mt-1 text-sm text-[var(--color-text-muted)]">
               {asset.location}
               {asset.capacity ? ` · seats ${asset.capacity}` : ''}
             </p>
             <span
-              className={`mt-2 inline-block rounded-md px-2.5 py-0.5 text-xs font-semibold ${tc.bg} ${tc.color}`}
+              className={`mt-2 inline-block rounded-[var(--radius-sm)] px-2.5 py-0.5 text-xs font-semibold ${tc.bg} ${tc.color}`}
             >
               {tc.label}
             </span>
@@ -130,49 +137,63 @@ export default function BookPage() {
 
         <form
           onSubmit={handleSubmit}
-          className="rounded-2xl bg-white/90 p-7 shadow-soft ring-1 ring-ink-100"
+          className="rounded-[var(--radius-lg)] bg-[var(--color-surface)] p-7 shadow-[var(--shadow-soft)] ring-1 ring-[var(--color-border)]"
+          noValidate
         >
           <div className="mb-5">
-            <label className="mb-1.5 block text-sm font-medium text-ink-700">Your name</label>
+            <label htmlFor="book-name" className="mb-1.5 block text-sm font-medium text-[var(--color-text)]">
+              Your name
+            </label>
             <input
+              id="book-name"
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
+              autoComplete="name"
               placeholder="So colleagues know who’s using it"
-              className="w-full rounded-xl border border-ink-100 bg-mist-50/50 px-4 py-2.5 text-sm transition focus:border-pine-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pine-200"
+              className={fieldClass}
             />
           </div>
 
           <div className="mb-5 grid grid-cols-2 gap-4">
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-ink-700">Date</label>
+              <label htmlFor="book-date" className="mb-1.5 block text-sm font-medium text-[var(--color-text)]">
+                Date
+              </label>
               <input
+                id="book-date"
                 type="date"
                 value={date}
                 min={minDate}
                 onChange={(e) => setDate(e.target.value)}
                 required
-                className="w-full rounded-xl border border-ink-100 bg-mist-50/50 px-4 py-2.5 text-sm focus:border-pine-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pine-200"
+                className={fieldClass}
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-ink-700">Start time</label>
+              <label htmlFor="book-time" className="mb-1.5 block text-sm font-medium text-[var(--color-text)]">
+                Start time
+              </label>
               <input
+                id="book-time"
                 type="time"
                 value={time}
                 onChange={(e) => setTime(e.target.value)}
                 required
-                className="w-full rounded-xl border border-ink-100 bg-mist-50/50 px-4 py-2.5 text-sm focus:border-pine-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pine-200"
+                className={fieldClass}
               />
             </div>
           </div>
 
           <div className="mb-5">
-            <label className="mb-1.5 block text-sm font-medium text-ink-700">Duration</label>
+            <label htmlFor="book-duration" className="mb-1.5 block text-sm font-medium text-[var(--color-text)]">
+              Duration
+            </label>
             <select
+              id="book-duration"
               value={duration}
               onChange={(e) => setDuration(e.target.value)}
-              className="w-full rounded-xl border border-ink-100 bg-mist-50/50 px-4 py-2.5 text-sm focus:border-pine-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pine-200"
+              className={fieldClass}
             >
               <option value="30">30 minutes</option>
               <option value="60">1 hour</option>
@@ -183,47 +204,53 @@ export default function BookPage() {
           </div>
 
           <div className="mb-6">
-            <label className="mb-1.5 block text-sm font-medium text-ink-700">Notes (optional)</label>
+            <label htmlFor="book-notes" className="mb-1.5 block text-sm font-medium text-[var(--color-text)]">
+              Notes <span className="font-normal text-[var(--color-text-muted)]">(optional)</span>
+            </label>
             <textarea
+              id="book-notes"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               rows={2}
               placeholder="Whiteboard markers, key fob, etc."
-              className="w-full resize-none rounded-xl border border-ink-100 bg-mist-50/50 px-4 py-2.5 text-sm focus:border-pine-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pine-200"
+              className={`${fieldClass} resize-none`}
             />
           </div>
 
           {conflicts.length > 0 && (
-            <div className="mb-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800 ring-1 ring-amber-100">
-              Overlaps with {conflicts.map((c) => `${c.bookedBy} at ${c.startTime}`).join(', ')}.
+            <div className="mb-4">
+              <InlineAlert tone="caution">
+                Overlaps with {conflicts.map((c) => `${c.bookedBy} at ${c.startTime}`).join(', ')}. Pick a free
+                slot from the day list.
+              </InlineAlert>
             </div>
           )}
           {error && (
-            <div className="mb-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700 ring-1 ring-red-100">
-              {error}
+            <div className="mb-4">
+              <InlineAlert tone="danger">{error}</InlineAlert>
             </div>
           )}
 
-          <button
+          <Button
             type="submit"
+            className="w-full"
             disabled={!ready || conflicts.length > 0 || date < minDate}
-            className="w-full rounded-xl bg-pine-800 py-3 text-sm font-semibold text-mist-50 shadow-soft transition hover:bg-pine-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Confirm booking
-          </button>
+          </Button>
         </form>
       </div>
 
-      <aside className="rounded-2xl bg-pine-900 p-5 text-mist-50 shadow-soft lg:mt-16">
+      <aside className="rounded-[var(--radius-lg)] bg-[var(--color-primary)] p-5 text-[var(--color-on-primary)] shadow-[var(--shadow-soft)] lg:mt-16">
         <h2 className="font-display text-lg font-semibold">On this day</h2>
         <p className="mt-1 text-sm text-pine-200">{formatFriendlyDate(date)}</p>
         <ul className="mt-4 space-y-3">
-          {!ready && <li className="text-sm text-pine-200">Loading…</li>}
+          {!ready && <li className="text-sm text-pine-200">Loading the day…</li>}
           {ready && existingForDay.length === 0 && (
-            <li className="text-sm text-pine-200">Nothing booked yet — the day is clear.</li>
+            <li className="text-sm text-pine-200">Clear day — nothing booked yet.</li>
           )}
           {existingForDay.map((b) => (
-            <li key={b.id} className="rounded-lg bg-white/10 px-3 py-2 text-sm">
+            <li key={b.id} className="rounded-[var(--radius-sm)] bg-white/10 px-3 py-2 text-sm">
               <div className="font-medium">{b.startTime}</div>
               <div className="text-pine-100">
                 {b.bookedBy} · {formatDuration(b.duration)}

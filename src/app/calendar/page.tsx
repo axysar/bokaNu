@@ -3,6 +3,7 @@
 import { Fragment, useMemo, useState } from 'react';
 import { AssetType, getAssetById, TYPE_CONFIG, toISODate } from '@/lib/data';
 import { TypeFilter } from '@/components/TypeFilter';
+import { LoadingBlock } from '@/components/States';
 import { useBookings } from '@/hooks/useBookings';
 
 const HOURS = Array.from({ length: 13 }, (_, i) => i + 7);
@@ -85,7 +86,7 @@ export default function CalendarPage() {
       </div>
 
       {!ready ? (
-        <p className="py-16 text-center text-ink-600">Loading calendar…</p>
+        <LoadingBlock label="Loading calendar" />
       ) : (
         <div className="overflow-x-auto rounded-2xl bg-white/85 shadow-soft ring-1 ring-ink-100">
           <div className="grid min-w-[700px] grid-cols-[60px_repeat(5,1fr)]">

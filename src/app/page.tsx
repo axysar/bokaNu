@@ -3,8 +3,11 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ASSETS, AssetType, TYPE_CONFIG, todayISO } from '@/lib/data';
+import { messaging } from '@/lib/brand';
 import { TypeFilter } from '@/components/TypeFilter';
 import { AssetMark } from '@/components/AssetMark';
+import { Button } from '@/components/Button';
+import { LoadingBlock } from '@/components/States';
 import { useBookings } from '@/hooks/useBookings';
 
 export default function Home() {
@@ -14,100 +17,149 @@ export default function Home() {
 
   const filtered = filter === 'all' ? ASSETS : ASSETS.filter((a) => a.type === filter);
 
-  const busyToday = useMemo(() => {
-    const set = new Set<string>();
+  const bookingsTodayByAsset = useMemo(() => {
+    const map = new Map<string, number>();
     bookings.forEach((b) => {
-      if (b.date === today) set.add(b.assetId);
+      if (b.date === today) map.set(b.assetId, (map.get(b.assetId) || 0) + 1);
     });
-    return set;
+    return map;
   }, [bookings, today]);
+
+  const busyCount = bookingsTodayByAsset.size;
 
   return (
     <>
-      <section className="relative -mx-6 mb-16 overflow-hidden px-6 pb-16 pt-8 sm:pt-14">
+      <section className="relative -mx-6 mb-12 overflow-hidden px-6 pb-12 pt-6 sm:pt-10">
         <div
           className="pointer-events-none absolute inset-0 -z-10 animate-drift bg-[radial-gradient(ellipse_at_30%_20%,rgba(44,90,69,0.22),transparent_55%),radial-gradient(ellipse_at_85%_30%,rgba(196,132,45,0.16),transparent_45%)]"
           aria-hidden
         />
         <div className="mx-auto max-w-3xl text-center">
-          <p className="animate-rise font-display text-5xl font-semibold tracking-tight text-ink-900 sm:text-7xl">
+          <p className="animate-rise font-display text-5xl font-semibold tracking-tight text-[var(--color-text)] sm:text-7xl">
             boka<span className="text-pine-600">Nu</span>
           </p>
-          <h1 className="animate-rise-delay mt-5 font-display text-2xl font-medium leading-snug text-ink-800 sm:text-3xl">
-            Shared rooms, desks, and gear — booked in one breath.
+          <h1 className="animate-rise-delay mt-5 font-display text-2xl font-medium leading-snug text-[var(--color-text)] sm:text-3xl">
+            Book the room before the whiteboard does.
           </h1>
-          <p className="animate-rise-late mx-auto mt-4 max-w-md text-base leading-relaxed text-ink-600">
-            No login. Pick what you need, leave your name, and everyone can see it.
+          <p className="animate-rise-late mx-auto mt-4 max-w-lg text-base leading-relaxed text-[var(--color-text-muted)]">
+            {messaging.oneLiner.replace('bokaNu helps small offices ', '').replace(/^./, (c) => c.toUpperCase())}
           </p>
           <div className="animate-rise-late mt-8 flex flex-wrap justify-center gap-3">
-            <a
-              href="#assets"
-              className="rounded-xl bg-pine-800 px-6 py-3 text-sm font-semibold text-mist-50 shadow-soft transition hover:bg-pine-700"
-            >
-              Browse assets
+            <a href="#assets">
+              <Button>{messaging.ctaPrimary}</Button>
             </a>
-            <Link
-              href="/calendar"
-              className="rounded-xl bg-white/80 px-6 py-3 text-sm font-semibold text-ink-800 ring-1 ring-ink-100 transition hover:ring-pine-300"
-            >
-              Open calendar
+            <Link href="/calendar">
+              <Button variant="secondary">{messaging.ctaSecondary}</Button>
             </Link>
           </div>
+          <p className="animate-rise-late mt-5 text-xs text-[var(--color-text-muted)]">
+            No signup. Name only. This board saves in this browser until shared storage ships.
+          </p>
         </div>
+      </section>
+
+      <section className="mb-14 grid gap-6 sm:grid-cols-3" aria-label="Why bokaNu">
+        {messaging.valueProps.map((vp) => (
+          <div
+            key={vp.title}
+            className="rounded-[var(--radius-lg)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-soft)] ring-1 ring-[var(--color-border)]"
+          >
+            <h2 className="font-display text-lg font-semibold text-[var(--color-text)]">{vp.title}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">{vp.body}</p>
+          </div>
+        ))}
       </section>
 
       <section id="assets">
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="font-display text-3xl font-semibold text-ink-900">What can you book?</h2>
-            <p className="mt-1 text-ink-600">
+            <h2 className="font-display text-3xl font-semibold text-[var(--color-text)]">Shared assets</h2>
+            <p className="mt-1 text-[var(--color-text-muted)]">
               {ready
-                ? `${busyToday.size} assets have bookings today — free ones are ready now.`
-                : 'Loading availability…'}
+                ? busyCount === 0
+                  ? 'Nothing booked today yet — pick any asset.'
+                  : `${busyCount} asset${busyCount === 1 ? '' : 's'} have bookings today. Open ones still take new slots.`
+                : 'Checking today’s board…'}
             </p>
           </div>
           <TypeFilter value={filter} onChange={setFilter} />
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((asset, i) => {
-            const tc = TYPE_CONFIG[asset.type];
-            const isBusy = busyToday.has(asset.id);
-            return (
-              <Link
-                href={`/book/${asset.id}`}
-                key={asset.id}
-                className="group block animate-rise rounded-2xl bg-white/80 p-5 shadow-soft ring-1 ring-ink-100/80 transition duration-300 hover:-translate-y-0.5 hover:bg-white hover:ring-pine-300"
-                style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <AssetMark asset={asset} />
-                  <span
-                    className={`rounded-md px-2 py-1 text-[11px] font-semibold uppercase tracking-wide ${
-                      isBusy
-                        ? 'bg-amber-100 text-amber-800'
-                        : 'bg-pine-50 text-pine-700'
-                    }`}
-                  >
-                    {isBusy ? 'Busy today' : 'Open today'}
-                  </span>
-                </div>
-                <h3 className="mt-4 font-display text-xl font-semibold text-ink-900 transition-colors group-hover:text-pine-700">
-                  {asset.name}
-                </h3>
-                <p className="mt-1 text-sm text-ink-600">
-                  {asset.location}
-                  {asset.capacity ? ` · seats ${asset.capacity}` : ''}
-                </p>
-                <span
-                  className={`mt-3 inline-block rounded-md px-2.5 py-1 text-xs font-semibold ${tc.bg} ${tc.color}`}
+        {!ready ? (
+          <LoadingBlock label="Loading assets" />
+        ) : filtered.length === 0 ? (
+          <div
+            className="rounded-[var(--radius-lg)] bg-[var(--color-surface)] px-6 py-16 text-center shadow-[var(--shadow-soft)] ring-1 ring-[var(--color-border)]"
+            role="status"
+          >
+            <p className="font-display text-2xl font-semibold text-[var(--color-text)]">Nothing in this filter</p>
+            <p className="mx-auto mt-2 max-w-sm text-[var(--color-text-muted)]">
+              Try another type, or show everything on the board.
+            </p>
+            <div className="mt-6">
+              <Button onClick={() => setFilter('all')}>Show all assets</Button>
+            </div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {filtered.map((asset, i) => {
+              const tc = TYPE_CONFIG[asset.type];
+              const count = bookingsTodayByAsset.get(asset.id) || 0;
+              const hasBookings = count > 0;
+              return (
+                <Link
+                  href={`/book/${asset.id}`}
+                  key={asset.id}
+                  className="group block animate-rise rounded-[var(--radius-lg)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-soft)] ring-1 ring-[var(--color-border)] transition duration-300 hover:-translate-y-0.5 hover:bg-[var(--color-surface-solid)] hover:ring-pine-300"
+                  style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}
                 >
-                  {tc.label}
-                </span>
-              </Link>
-            );
-          })}
-        </div>
+                  <div className="flex items-start justify-between gap-3">
+                    <AssetMark asset={asset} />
+                    <span
+                      className={`rounded-[var(--radius-sm)] px-2 py-1 text-[11px] font-semibold uppercase tracking-wide ${
+                        hasBookings
+                          ? 'bg-[var(--color-caution-soft)] text-[var(--color-caution)]'
+                          : 'bg-[var(--color-primary-soft)] text-pine-700'
+                      }`}
+                    >
+                      {hasBookings ? `${count} today` : 'Clear today'}
+                    </span>
+                  </div>
+                  <h3 className="mt-4 font-display text-xl font-semibold text-[var(--color-text)] transition-colors group-hover:text-pine-700">
+                    {asset.name}
+                  </h3>
+                  <p className="mt-1 text-sm text-[var(--color-text-muted)]">
+                    {asset.location}
+                    {asset.capacity ? ` · seats ${asset.capacity}` : ''}
+                  </p>
+                  <span
+                    className={`mt-3 inline-block rounded-[var(--radius-sm)] px-2.5 py-1 text-xs font-semibold ${tc.bg} ${tc.color}`}
+                  >
+                    {tc.label}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
+      <section className="mt-16 border-t border-[var(--color-border)] pt-10">
+        <h2 className="font-display text-2xl font-semibold text-[var(--color-text)]">Honest answers</h2>
+        <dl className="mt-6 space-y-5">
+          {messaging.objections.map((o) => (
+            <div key={o.q}>
+              <dt className="font-semibold text-[var(--color-text)]">{o.q}</dt>
+              <dd className="mt-1 text-sm leading-relaxed text-[var(--color-text-muted)]">{o.a}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-8 text-sm text-[var(--color-text-muted)]">
+          More on who this is for:{' '}
+          <Link href="/why" className="font-medium text-pine-700 underline-offset-4 hover:underline">
+            Why bokaNu
+          </Link>
+        </p>
       </section>
     </>
   );

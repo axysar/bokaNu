@@ -7,6 +7,7 @@ const NAV = [
   { href: '/', label: 'Assets' },
   { href: '/bookings', label: 'Bookings' },
   { href: '/calendar', label: 'Calendar' },
+  { href: '/why', label: 'Why', subtle: true },
   { href: '/stats', label: 'Stats', subtle: true },
 ];
 

@@ -4,6 +4,8 @@ import { useMemo, useState } from 'react';
 import { AssetType, formatDuration, formatFriendlyDate, getAssetById, TYPE_CONFIG } from '@/lib/data';
 import { TypeFilter } from '@/components/TypeFilter';
 import { AssetMark } from '@/components/AssetMark';
+import { Button } from '@/components/Button';
+import { EmptyState, LoadingBlock } from '@/components/States';
 import { useBookings } from '@/hooks/useBookings';
 
 export default function BookingsPage() {
@@ -25,9 +27,9 @@ export default function BookingsPage() {
 
   return (
     <>
-      <h1 className="font-display text-3xl font-semibold text-ink-900">Bookings</h1>
-      <p className="mt-1 mb-6 text-ink-600">
-        Everyone can see and cancel — leave a name when you book so the board stays trustworthy.
+      <h1 className="font-display text-3xl font-semibold text-[var(--color-text)]">Bookings</h1>
+      <p className="mt-1 mb-6 text-[var(--color-text-muted)]">
+        Everyone can see and cancel. Leave a clear name when you book so the board stays trustworthy.
       </p>
 
       <div className="mb-8">
@@ -35,12 +37,18 @@ export default function BookingsPage() {
       </div>
 
       {!ready ? (
-        <p className="py-16 text-center text-ink-600">Loading bookings…</p>
+        <LoadingBlock label="Loading bookings" />
       ) : filtered.length === 0 ? (
-        <div className="rounded-2xl bg-white/70 py-20 text-center ring-1 ring-ink-100">
-          <p className="font-display text-2xl text-ink-800">Quiet day.</p>
-          <p className="mt-2 text-ink-600">No bookings match this filter.</p>
-        </div>
+        <EmptyState
+          title={filter === 'all' ? 'Quiet board' : 'Nothing in this filter'}
+          body={
+            filter === 'all'
+              ? 'No bookings yet. Reserve a room, desk, or piece of gear to put the first mark on the board.'
+              : 'Try another type, or book something in this category.'
+          }
+          actionHref="/#assets"
+          actionLabel="Book something"
+        />
       ) : (
         <div className="space-y-3">
           {filtered.map((b) => {
@@ -51,63 +59,63 @@ export default function BookingsPage() {
             return (
               <div
                 key={b.id}
-                className="flex flex-col gap-4 rounded-2xl bg-white/85 px-5 py-4 shadow-soft ring-1 ring-ink-100 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-4 rounded-[var(--radius-lg)] bg-[var(--color-surface)] px-5 py-4 shadow-[var(--shadow-soft)] ring-1 ring-[var(--color-border)] sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="flex items-center gap-4">
                   {asset ? (
                     <AssetMark asset={asset} size="sm" />
                   ) : (
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-mist-100 text-sm">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-primary-soft)] text-sm">
                       ?
                     </div>
                   )}
                   <div>
-                    <div className="font-semibold text-ink-900">{asset?.name || 'Unknown asset'}</div>
-                    <div className="mt-0.5 text-sm text-ink-600">
+                    <div className="font-semibold text-[var(--color-text)]">
+                      {asset?.name || 'Unknown asset'}
+                    </div>
+                    <div className="mt-0.5 text-sm text-[var(--color-text-muted)]">
                       {b.bookedBy} · {formatFriendlyDate(b.date)} · {b.startTime} (
                       {formatDuration(b.duration)})
                     </div>
                     {b.notes ? (
-                      <div className="mt-1 text-xs italic text-ink-600/80">&ldquo;{b.notes}&rdquo;</div>
+                      <div className="mt-1 text-xs italic text-[var(--color-text-muted)]">
+                        &ldquo;{b.notes}&rdquo;
+                      </div>
                     ) : null}
                   </div>
                 </div>
                 <div className="flex items-center gap-3 self-end sm:self-auto">
                   {tc && (
                     <span
-                      className={`hidden rounded-md px-2.5 py-1 text-xs font-semibold sm:inline-block ${tc.bg} ${tc.color}`}
+                      className={`hidden rounded-[var(--radius-sm)] px-2.5 py-1 text-xs font-semibold sm:inline-block ${tc.bg} ${tc.color}`}
                     >
                       {tc.label}
                     </span>
                   )}
                   {confirming ? (
                     <div className="flex items-center gap-2">
-                      <button
-                        type="button"
+                      <Button
+                        variant="danger"
+                        className="!px-3 !py-1.5 text-xs"
                         onClick={() => {
                           cancelBooking(b.id);
                           setConfirmId(null);
                         }}
-                        className="rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-500"
                       >
                         Yes, cancel
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setConfirmId(null)}
-                        className="rounded-lg px-3 py-1.5 text-xs font-medium text-ink-600 ring-1 ring-ink-100 hover:bg-mist-100"
-                      >
+                      </Button>
+                      <Button variant="ghost" className="!px-3 !py-1.5 text-xs" onClick={() => setConfirmId(null)}>
                         Keep
-                      </button>
+                      </Button>
                     </div>
                   ) : (
-                    <button
-                      type="button"
+                    <Button
+                      variant="ghost"
+                      className="!px-3 !py-1.5 text-xs text-[var(--color-danger)]"
                       onClick={() => setConfirmId(b.id)}
-                      className="rounded-lg px-3 py-1.5 text-xs font-medium text-red-700 ring-1 ring-red-200 transition hover:bg-red-50"
                     >
                       Cancel
-                    </button>
+                    </Button>
                   )}
                 </div>
               </div>
