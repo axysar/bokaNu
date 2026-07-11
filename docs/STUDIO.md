@@ -45,7 +45,7 @@ Binding Council conditions: keep the board true; no fabricated proof; localStora
 
 **Primary channel:** Founder-led install into one friendly office (Slack pin + lobby tablet).  
 **Secondary:** Indie maker / LinkedIn post to ops-minded founders.  
-**Rejected:** Paid ads (no activation data), Product Hunt day-one (product still browser-local — Truth veto).
+**Rejected:** Paid ads (no activation data). Product Hunt optional after one office activates on the shared board.
 
 ---
 
@@ -53,13 +53,17 @@ Binding Council conditions: keep the board true; no fabricated proof; localStora
 
 | Tier | When | What | Success |
 |---|---|---|---|
-| Quiet | Now | Install on one shared office machine; pin `#bookings` Slack link | ≥10 real bookings / 5 workdays |
+| Quiet | Now | Deploy one Node instance; pin Slack link | ≥10 real bookings / 5 workdays |
 | Beta | After quiet | 2–3 friend offices; collect “would you miss this?” | ≥3 people say yes unprompted |
-| Public | After shared DB | Landing + PH optional | Activation = first successful booking that another person sees |
+| Public | After beta | Landing push + PH optional | Activation = first booking another person sees on another device |
 
 **North-star:** Weekly bookings that are not seed data.  
 **Inputs:** time-to-first-booking, conflict blocks / week, cancel confirmations used.  
 **Check-in:** 14 days after quiet install.
+
+### Shared board status (updated)
+
+Shared file API shipped (`/api/bookings` → `data/bookings.json`). Multi-device truth works on one long-running server. Serverless ephemeral FS remains an open risk.
 
 ---
 

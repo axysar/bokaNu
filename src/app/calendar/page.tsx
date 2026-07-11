@@ -1,9 +1,11 @@
 'use client';
 
 import { Fragment, useMemo, useState } from 'react';
+import Link from 'next/link';
 import { AssetType, getAssetById, TYPE_CONFIG, toISODate } from '@/lib/data';
 import { TypeFilter } from '@/components/TypeFilter';
 import { LoadingBlock } from '@/components/States';
+import { Button } from '@/components/Button';
 import { useBookings } from '@/hooks/useBookings';
 
 const HOURS = Array.from({ length: 13 }, (_, i) => i + 7);
@@ -49,35 +51,28 @@ export default function CalendarPage() {
     });
   };
 
+  const weekBookingCount = useMemo(
+    () => bookings.filter((b) => weekDates.includes(b.date)).length,
+    [bookings, weekDates]
+  );
+
   return (
     <>
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-display text-3xl font-semibold text-ink-900">Calendar</h1>
-          <p className="mt-1 text-ink-600">Week view of shared bookings — see the shape of the office.</p>
+          <h1 className="font-display text-3xl font-semibold text-[var(--color-text)]">Calendar</h1>
+          <p className="mt-1 text-[var(--color-text-muted)]">
+            Week view of shared bookings. Click an empty hour to start a booking.
+          </p>
         </div>
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setWeekOffset(weekOffset - 1)}
-            className="rounded-xl bg-white/80 px-3 py-2 text-sm ring-1 ring-ink-100 hover:ring-pine-300"
-          >
+          <Button variant="secondary" className="!px-3" onClick={() => setWeekOffset(weekOffset - 1)}>
             ← Prev
-          </button>
-          <button
-            type="button"
-            onClick={() => setWeekOffset(0)}
-            className="rounded-xl bg-pine-800 px-4 py-2 text-sm font-medium text-mist-50 hover:bg-pine-700"
-          >
-            Today
-          </button>
-          <button
-            type="button"
-            onClick={() => setWeekOffset(weekOffset + 1)}
-            className="rounded-xl bg-white/80 px-3 py-2 text-sm ring-1 ring-ink-100 hover:ring-pine-300"
-          >
+          </Button>
+          <Button onClick={() => setWeekOffset(0)}>Today</Button>
+          <Button variant="secondary" className="!px-3" onClick={() => setWeekOffset(weekOffset + 1)}>
             Next →
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -88,56 +83,81 @@ export default function CalendarPage() {
       {!ready ? (
         <LoadingBlock label="Loading calendar" />
       ) : (
-        <div className="overflow-x-auto rounded-2xl bg-white/85 shadow-soft ring-1 ring-ink-100">
-          <div className="grid min-w-[700px] grid-cols-[60px_repeat(5,1fr)]">
-            <div className="border-b border-ink-100/80 p-2" />
-            {weekDates.map((d) => (
-              <div
-                key={d}
-                className={`border-b border-ink-100/80 p-3 text-center text-sm font-semibold ${
-                  d === today ? 'bg-pine-50 text-pine-800' : 'text-ink-700'
-                }`}
-              >
-                {formatDay(d)}
-              </div>
-            ))}
-
-            {HOURS.map((hour) => (
-              <Fragment key={`row-${hour}`}>
-                <div className="border-r border-ink-50 px-2 py-2 text-right text-xs text-ink-600/70">
-                  {String(hour).padStart(2, '0')}:00
+        <>
+          {weekBookingCount === 0 ? (
+            <p className="mb-4 text-sm text-[var(--color-text-muted)]">
+              No bookings this week yet — pick a slot below or{' '}
+              <Link href="/#assets" className="font-medium text-pine-700 underline-offset-4 hover:underline">
+                browse assets
+              </Link>
+              .
+            </p>
+          ) : null}
+          <div className="overflow-x-auto rounded-[var(--radius-lg)] bg-[var(--color-surface)] shadow-[var(--shadow-soft)] ring-1 ring-[var(--color-border)]">
+            <div className="grid min-w-[700px] grid-cols-[60px_repeat(5,1fr)]">
+              <div className="border-b border-[var(--color-border)] p-2" />
+              {weekDates.map((d) => (
+                <div
+                  key={d}
+                  className={`border-b border-[var(--color-border)] p-3 text-center text-sm font-semibold ${
+                    d === today ? 'bg-pine-50 text-pine-800' : 'text-[var(--color-text)]'
+                  }`}
+                >
+                  {formatDay(d)}
                 </div>
-                {weekDates.map((dateStr) => {
-                  const slotBookings = getSlotBookings(dateStr, hour);
-                  return (
-                    <div
-                      key={`${dateStr}-${hour}`}
-                      className={`min-h-[42px] border-b border-r border-ink-50 p-1 transition-colors ${
-                        slotBookings.length > 0 ? 'bg-pine-50/80' : 'hover:bg-mist-100/60'
-                      }`}
-                    >
-                      {slotBookings.map((b) => {
-                        const asset = getAssetById(b.assetId);
-                        const tc = asset ? TYPE_CONFIG[asset.type] : null;
-                        return (
-                          <div
-                            key={b.id}
-                            title={`${asset?.name || 'Asset'} — ${b.bookedBy}`}
-                            className={`mb-0.5 truncate rounded px-1.5 py-0.5 text-[10px] font-medium leading-tight ${
-                              tc ? `${tc.bg} ${tc.color}` : 'bg-pine-100 text-pine-800'
-                            }`}
+              ))}
+
+              {HOURS.map((hour) => (
+                <Fragment key={`row-${hour}`}>
+                  <div className="border-r border-[var(--color-border)]/60 px-2 py-2 text-right text-xs text-[var(--color-text-muted)]">
+                    {String(hour).padStart(2, '0')}:00
+                  </div>
+                  {weekDates.map((dateStr) => {
+                    const slotBookings = getSlotBookings(dateStr, hour);
+                    const time = `${String(hour).padStart(2, '0')}:00`;
+                    const canBook = dateStr >= today && slotBookings.length === 0;
+                    return (
+                      <div
+                        key={`${dateStr}-${hour}`}
+                        className={`min-h-[42px] border-b border-r border-[var(--color-border)]/60 p-1 transition-colors ${
+                          slotBookings.length > 0 ? 'bg-pine-50/80' : 'hover:bg-mist-100/60'
+                        }`}
+                      >
+                        {slotBookings.map((b) => {
+                          const asset = getAssetById(b.assetId);
+                          const tc = asset ? TYPE_CONFIG[asset.type] : null;
+                          return (
+                            <div
+                              key={b.id}
+                              title={`${asset?.name || 'Asset'} — ${b.bookedBy}`}
+                              className={`mb-0.5 truncate rounded px-1.5 py-0.5 text-[10px] font-medium leading-tight ${
+                                tc ? `${tc.bg} ${tc.color}` : 'bg-pine-100 text-pine-800'
+                              }`}
+                            >
+                              {asset?.name?.split(' ').slice(0, 2).join(' ')} · {b.bookedBy.split(' ')[0]}
+                            </div>
+                          );
+                        })}
+                        {canBook ? (
+                          <Link
+                            href={`/?date=${dateStr}&time=${encodeURIComponent(time)}#assets`}
+                            className="block h-full min-h-[28px] rounded text-[10px] text-transparent hover:bg-pine-50 hover:text-pine-700"
+                            title={`Book something at ${time}`}
                           >
-                            {asset?.name?.split(' ').slice(0, 2).join(' ')} · {b.bookedBy.split(' ')[0]}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  );
-                })}
-              </Fragment>
-            ))}
+                            + Book
+                          </Link>
+                        ) : null}
+                      </div>
+                    );
+                  })}
+                </Fragment>
+              ))}
+            </div>
           </div>
-        </div>
+          <p className="mt-3 text-xs text-[var(--color-text-muted)]">
+            Tip: empty slots link home so you can pick which asset to reserve for that hour.
+          </p>
+        </>
       )}
     </>
   );

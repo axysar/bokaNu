@@ -6,16 +6,17 @@
 
 ## What works
 
-- 15 assets with clear **Clear today / N today** signals
-- Book with name (remembered), date, time, duration — **persisted in this browser**
-- Conflict detection; past dates blocked; confirm-to-cancel
-- Calendar + bookings share one store
-- Positioning page at `/why`
-- Design tokens + accessible states (`docs/STUDIO.md`)
+- Shared server store (`data/bookings.json` via `/api/bookings`) — multi-device on one deployment
+- Local fallback if the API is unreachable
+- 15 assets with **Clear today / N today**
+- Conflict detection (client + server); past dates blocked; confirm-to-cancel
+- Calendar empty-slot → pick asset → book
+- CSV export on Bookings
+- Positioning at `/why` · Studio kit in `docs/STUDIO.md`
 
 ## Stack
 
-Next.js 14 · TypeScript · Tailwind · Fraunces + Figtree
+Next.js 14 · TypeScript · Tailwind · Fraunces + Figtree · Node file store
 
 ## Quick start
 
@@ -25,9 +26,11 @@ npm run smoke
 npm run dev
 ```
 
+Open [http://localhost:3000](http://localhost:3000). Bookings persist in `data/bookings.json` (gitignored).
+
 ## Honest limit
 
-Bookings live in `localStorage` until shared storage ships. Pilot on a shared machine/tablet, or treat as a single-browser board.
+File store works for a self-hosted / long-running Node server. Ephemeral serverless disks need a real database next.
 
 ## License
 

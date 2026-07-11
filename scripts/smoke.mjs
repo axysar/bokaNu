@@ -35,11 +35,29 @@ function addDaysISO(baseISO, days) {
   return toISODate(d);
 }
 
+function toCsv(rows) {
+  return rows
+    .map((row) =>
+      row
+        .map((cell) => {
+          const v = String(cell).replace(/"/g, '""');
+          return /[",\n]/.test(v) ? `"${v}"` : v;
+        })
+        .join(',')
+    )
+    .join('\n');
+}
+
 const today = toISODate(new Date());
 const bookings = [
   { id: '1', assetId: '1', date: today, startTime: '09:00', duration: 60 },
   { id: '2', assetId: '1', date: today, startTime: '11:00', duration: 30 },
 ];
+
+const csv = toCsv([
+  ['id', 'name'],
+  ['1', 'Room, A'],
+]);
 
 const cases = [
   ['overlap mid-slot', findConflicts(bookings, '1', today, '09:30', 30).length === 1],
@@ -47,6 +65,7 @@ const cases = [
   ['other asset ok', findConflicts(bookings, '2', today, '09:00', 60).length === 0],
   ['other day ok', findConflicts(bookings, '1', addDaysISO(today, 1), '09:00', 60).length === 0],
   ['seed relative', addDaysISO(today, 1) > today],
+  ['csv escapes commas', csv.includes('"Room, A"')],
 ];
 
 let failed = 0;

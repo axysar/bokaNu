@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Fraunces, Figtree } from 'next/font/google';
 import { SiteNav } from '@/components/SiteNav';
+import { AppShell } from '@/components/AppShell';
 import { messaging } from '@/lib/brand';
 import './globals.css';
 
@@ -33,7 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <SiteNav />
         <main id="main" className="mx-auto max-w-6xl px-6 py-10">
-          {children}
+          <AppShell>{children}</AppShell>
         </main>
         <footer className="mt-24 border-t border-[var(--color-border)]">
           <div className="mx-auto flex max-w-6xl flex-col items-center gap-2 px-6 py-10 text-center text-sm text-[var(--color-text-muted)] sm:flex-row sm:justify-between sm:text-left">
