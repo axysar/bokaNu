@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Booking } from '@/lib/data';
 import {
+  BOOKINGS_CHANGED_EVENT,
+  STORAGE_KEY,
   createBookingId,
   loadBookings,
   saveBookings,
@@ -16,13 +18,17 @@ export function useBookings() {
     setBookings(loadBookings());
     setReady(true);
 
+    const refresh = () => setBookings(loadBookings());
     const onStorage = (e: StorageEvent) => {
-      if (e.key === 'bokanu-bookings-v2') {
-        setBookings(loadBookings());
-      }
+      if (e.key === STORAGE_KEY) refresh();
     };
+
     window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
+    window.addEventListener(BOOKINGS_CHANGED_EVENT, refresh);
+    return () => {
+      window.removeEventListener('storage', onStorage);
+      window.removeEventListener(BOOKINGS_CHANGED_EVENT, refresh);
+    };
   }, []);
 
   const persist = useCallback((next: Booking[]) => {
@@ -46,11 +52,5 @@ export function useBookings() {
     [persist]
   );
 
-  const resetToSeed = useCallback(() => {
-    localStorage.removeItem('bokanu-bookings-v2');
-    const seed = loadBookings();
-    setBookings(seed);
-  }, []);
-
-  return { bookings, ready, addBooking, cancelBooking, resetToSeed };
+  return { bookings, ready, addBooking, cancelBooking };
 }

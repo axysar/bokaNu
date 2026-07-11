@@ -1,6 +1,7 @@
 import { Booking, addDaysISO, todayISO } from './data';
 
-const STORAGE_KEY = 'bokanu-bookings-v2';
+export const STORAGE_KEY = 'bokanu-bookings-v2';
+export const BOOKINGS_CHANGED_EVENT = 'bokanu-bookings-changed';
 
 /** Seed bookings anchored to "today" so the calendar is never an empty graveyard. */
 export function createSeedBookings(): Booking[] {
@@ -99,9 +100,6 @@ export function createSeedBookings(): Booking[] {
   ];
 }
 
-/** @deprecated Use createSeedBookings() — kept for any static imports during migration. */
-export const MOCK_BOOKINGS: Booking[] = createSeedBookings();
-
 export function loadBookings(): Booking[] {
   if (typeof window === 'undefined') return createSeedBookings();
   try {
@@ -122,16 +120,9 @@ export function loadBookings(): Booking[] {
 export function saveBookings(bookings: Booking[]): void {
   if (typeof window === 'undefined') return;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+  window.dispatchEvent(new Event(BOOKINGS_CHANGED_EVENT));
 }
 
 export function createBookingId(): string {
   return `b-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-}
-
-export function getBookingsForAsset(bookings: Booking[], assetId: string): Booking[] {
-  return bookings.filter((b) => b.assetId === assetId);
-}
-
-export function getBookingsForDate(bookings: Booking[], date: string): Booking[] {
-  return bookings.filter((b) => b.date === date);
 }

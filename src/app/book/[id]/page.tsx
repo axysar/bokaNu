@@ -8,6 +8,7 @@ import {
   formatDuration,
   formatFriendlyDate,
   getAssetById,
+  todayISO,
   TYPE_CONFIG,
 } from '@/lib/data';
 import { AssetMark } from '@/components/AssetMark';
@@ -18,9 +19,10 @@ export default function BookPage() {
   const router = useRouter();
   const asset = getAssetById(params.id as string);
   const { bookings, ready, addBooking } = useBookings();
+  const minDate = todayISO();
 
   const [name, setName] = useState('');
-  const [date, setDate] = useState(() => new Date().toISOString().split('T')[0]);
+  const [date, setDate] = useState(minDate);
   const [time, setTime] = useState('09:00');
   const [duration, setDuration] = useState('60');
   const [notes, setNotes] = useState('');
@@ -57,6 +59,10 @@ export default function BookPage() {
     setError('');
     if (!name.trim()) {
       setError('Please leave a name so others know who booked it.');
+      return;
+    }
+    if (date < minDate) {
+      setError('Past dates can’t be booked — pick today or later.');
       return;
     }
     if (conflicts.length > 0) {
@@ -143,6 +149,7 @@ export default function BookPage() {
               <input
                 type="date"
                 value={date}
+                min={minDate}
                 onChange={(e) => setDate(e.target.value)}
                 required
                 className="w-full rounded-xl border border-ink-100 bg-mist-50/50 px-4 py-2.5 text-sm focus:border-pine-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pine-200"
@@ -199,7 +206,7 @@ export default function BookPage() {
 
           <button
             type="submit"
-            disabled={!ready || conflicts.length > 0}
+            disabled={!ready || conflicts.length > 0 || date < minDate}
             className="w-full rounded-xl bg-pine-800 py-3 text-sm font-semibold text-mist-50 shadow-soft transition hover:bg-pine-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Confirm booking
