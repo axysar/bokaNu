@@ -13,6 +13,16 @@
 - Calendar empty-slot → pick asset → book
 - CSV export on Bookings
 - Positioning at `/why` · Studio kit in `docs/STUDIO.md`
+- Brand pack in [`brand/`](./brand/INDEX.md) (Canon, schemas, tokens, designed pages)
+
+## Brand pack
+
+Machine-readable brand programme derived from this codebase:
+
+- Start at [`brand/INDEX.md`](./brand/INDEX.md)
+- Core object: [`brand/booking.d.ts`](./brand/booking.d.ts)
+- Designed pages: open [`brand/pages/index.html`](./brand/pages/index.html) in a browser
+- Provenance: [`brand/SOURCE.md`](./brand/SOURCE.md)
 
 ## Stack
 
