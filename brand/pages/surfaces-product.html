@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Surfaces — Product · bokaNu brand pack</title>
+    <link rel="stylesheet" href="shared.css" />
+  </head>
+  <body>
+    <header class="pack-nav">
+      <div class="pack-nav__inner">
+        <a class="wordmark" href="index.html">boka<span>Nu</span> pack</a>
+        <nav class="pack-nav__links" aria-label="Pack">
+          <a href="canon.html">Canon</a>
+          <a href="design-system.html">Design</a>
+          <a href="surfaces-marketing.html">Marketing</a>
+          <a href="surfaces-product.html">Product</a>
+          <a href="surfaces-reach.html">Reach</a>
+          <a href="surfaces-identity.html">Identity</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <p class="eyebrow">Tier 2 · Product surfaces</p>
+        <h1>Do the core action → receive the result</h1>
+        <p class="lede">
+          Build queue = demo script. Core object fields named on every surface. Ceremony reserved for confirm.
+        </p>
+      </section>
+
+      <h2>3 · Book flow <span class="chip chip-ok">full · /book/[id]</span></h2>
+      <div class="grid grid-2">
+        <article class="mock">
+          <p class="mock__title">Meeting Room A</p>
+          <p class="small muted">Floor 1 · seats 8</p>
+          <label class="small" for="n">Your name</label>
+          <input
+            id="n"
+            class="small"
+            style="
+              width: 100%;
+              margin: 0.35rem 0 0.75rem;
+              padding: 0.65rem 0.85rem;
+              border-radius: var(--radius-md);
+              border: 1px solid var(--color-border);
+              background: var(--color-bg-accent);
+            "
+            placeholder="So colleagues know who’s using it"
+            value="Alice Chen"
+          />
+          <button class="btn btn-primary" type="button" style="width: 100%">Confirm booking</button>
+          <p class="micro muted" style="margin-top: 0.75rem">
+            Writes <code>bookedBy</code>, <code>assetId</code>, <code>date</code>, <code>startTime</code>,
+            <code>duration</code>, <code>notes</code>.
+          </p>
+        </article>
+        <aside class="panel-pine">
+          <h3 style="margin: 0">On this day</h3>
+          <p class="muted small">Shows existing <code>Booking</code> rows for asset+date</p>
+          <div style="margin-top: 1rem; background: rgba(255, 255, 255, 0.1); border-radius: var(--radius-sm); padding: 0.65rem">
+            <strong>09:00</strong>
+            <div class="muted small">Alice Chen · 1 hour</div>
+          </div>
+        </aside>
+      </div>
+
+      <h2>4–5 · Saving &amp; ceremony</h2>
+      <div class="grid grid-2">
+        <article class="card small muted">Saving… on disabled primary. No confetti.</article>
+        <article class="mock" style="text-align: center">
+          <p class="mock__title" style="color: var(--color-primary)">It’s on the board.</p>
+          <p class="small muted">Single ceremony moment. Then See all bookings / Book another.</p>
+        </article>
+      </div>
+
+      <h2>6 · Bookings <span class="chip chip-ok">full · /bookings</span></h2>
+      <article class="mock">
+        <div style="display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap">
+          <div>
+            <p class="mock__title">Bookings</p>
+            <p class="small muted">Everyone can see and cancel. Clear names keep trust.</p>
+          </div>
+          <button class="btn btn-secondary" type="button">Export CSV</button>
+        </div>
+        <div
+          style="
+            margin-top: 1rem;
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: var(--radius-lg);
+            background: var(--color-bg-accent);
+            border: 1px solid var(--color-border);
+          "
+        >
+          <div>
+            <strong>Meeting Room A</strong>
+            <div class="small muted">Alice Chen · date · 09:00 (1 hour)</div>
+          </div>
+          <button class="btn btn-ghost" type="button" style="color: var(--color-danger)">Cancel</button>
+        </div>
+        <p class="micro muted">Fields: asset via <code>assetId</code>, <code>bookedBy</code>, <code>date</code>, <code>startTime</code>, <code>duration</code>, <code>notes</code>.</p>
+      </article>
+
+      <h2>7 · Calendar <span class="chip chip-ok">full · /calendar</span></h2>
+      <article class="card small muted">
+        Mon–Fri, hours 07–19. Chip shows asset + first name. Empty slot links home with
+        <code>date</code> + <code>time</code> query → pick asset. Renders booking overlap visually by hour span.
+      </article>
+
+      <h2>8–10 · Stats, banners, 404</h2>
+      <div class="grid grid-3">
+        <article class="card small muted">
+          <strong>Stats</strong> — counts of stored bookings; source subline; no vanity.
+        </article>
+        <article class="card small muted">
+          <strong>Banner</strong> — shared pine / local amber. Trust surface.
+        </article>
+        <article class="card small muted">
+          <strong>404</strong> — “That link doesn’t match anything on the board.”
+        </article>
+      </div>
+
+      <h2>Cut from product surfaces</h2>
+      <p class="small muted">Sign-up, billing, admin ops console, in-place edit — cut (no auth, no queue, no plans).</p>
+
+      <p class="footer-note">Demo script ≤90s lives in <code>docs/STUDIO.md</code> and matches this order.</p>
+    </main>
+    <script src="shared.js"></script>
+  </body>
+</html>

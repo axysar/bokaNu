@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contracts &amp; states · bokaNu brand pack</title>
+    <link rel="stylesheet" href="shared.css" />
+  </head>
+  <body>
+    <header class="pack-nav">
+      <div class="pack-nav__inner">
+        <a class="wordmark" href="index.html">boka<span>Nu</span> pack</a>
+        <nav class="pack-nav__links" aria-label="Pack">
+          <a href="canon.html">Canon</a>
+          <a href="design-system.html">Design</a>
+          <a href="capability-lifecycle.html">Capability</a>
+          <a href="contracts-states.html">Contracts</a>
+          <a href="surfaces-product.html">Surfaces</a>
+          <a href="narrative.html">Narrative</a>
+          <a href="business-case.html">Business</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <p class="eyebrow">Tier 1 · Contracts &amp; states</p>
+        <h1>Components with real copy</h1>
+        <p class="lede">No lorem. Strings match the product. Full prop tables in <code>contracts-states.md</code>.</p>
+      </section>
+
+      <h2>Buttons</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem">
+        <button class="btn btn-primary" type="button">Book something</button>
+        <button class="btn btn-secondary" type="button">See the week</button>
+        <button class="btn btn-danger" type="button">Yes, cancel</button>
+        <button class="btn btn-ghost" type="button">Keep</button>
+        <button class="btn btn-primary" type="button" disabled>Saving…</button>
+      </div>
+
+      <h2>Alerts</h2>
+      <div class="grid">
+        <div class="card" style="background: var(--color-caution-soft); color: var(--color-caution)">
+          Overlaps with Alice Chen at 09:00. Pick a free slot from the day list.
+        </div>
+        <div class="card" style="background: var(--color-danger-soft); color: var(--color-danger)">
+          Past dates can’t be booked. Pick today or a later day.
+        </div>
+        <div class="card" style="background: var(--color-primary-soft); color: var(--color-primary-mid)">
+          Shared board — everyone on this server sees the same bookings.
+        </div>
+      </div>
+
+      <h2>Empty · Loading · Success</h2>
+      <div class="grid grid-3">
+        <article class="mock" style="text-align: center">
+          <p class="mock__title">Quiet board</p>
+          <p class="small muted">
+            No bookings yet. Reserve a room, desk, or piece of gear to put the first mark on the board.
+          </p>
+          <button class="btn btn-primary" type="button" style="margin-top: 1rem">Book something</button>
+        </article>
+        <article class="mock">
+          <div style="display: grid; gap: 0.5rem" aria-label="Loading bookings">
+            <div style="height: 3rem; border-radius: var(--radius-lg); background: var(--color-primary-soft)"></div>
+            <div style="height: 3rem; border-radius: var(--radius-lg); background: var(--color-primary-soft)"></div>
+            <div style="height: 3rem; border-radius: var(--radius-lg); background: var(--color-primary-soft)"></div>
+          </div>
+          <p class="micro muted">Loading bookings</p>
+        </article>
+        <article class="mock" style="text-align: center">
+          <p class="mock__title" style="color: var(--color-primary)">It’s on the board.</p>
+          <p class="small muted">
+            Renders <code>asset.name</code>, <code>bookedBy</code>, <code>date</code>, <code>startTime</code>,
+            <code>duration</code>.
+          </p>
+        </article>
+      </div>
+
+      <h2>Content rules (sample)</h2>
+      <article class="card small muted">
+        <ul>
+          <li>Product spelling: <strong>bokaNu</strong></li>
+          <li>Dates friendly via locale short weekday/month</li>
+          <li>Duration minutes → “1 hour”, “Half day” labels in form</li>
+          <li>CTAs: Book something · See the week · Confirm booking</li>
+        </ul>
+      </article>
+
+      <p class="footer-note">
+        <a href="../contracts-states.md">contracts-states.md</a> · <a href="../content-rules.md">content-rules.md</a>
+      </p>
+    </main>
+    <script src="shared.js"></script>
+  </body>
+</html>

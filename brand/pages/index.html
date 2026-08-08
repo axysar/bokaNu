@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>bokaNu brand pack</title>
+    <link rel="stylesheet" href="shared.css" />
+  </head>
+  <body>
+    <header class="pack-nav">
+      <div class="pack-nav__inner">
+        <a class="wordmark" href="index.html">boka<span>Nu</span> pack</a>
+        <nav class="pack-nav__links" aria-label="Pack">
+          <a href="canon.html">Canon</a>
+          <a href="design-system.html">Design</a>
+          <a href="capability-lifecycle.html">Capability</a>
+          <a href="contracts-states.html">Contracts</a>
+          <a href="surfaces-product.html">Surfaces</a>
+          <a href="narrative.html">Narrative</a>
+          <a href="business-case.html">Business</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <p class="eyebrow">Brand pack 0.1.0</p>
+        <h1>bokaNu — grouped by reader</h1>
+        <p class="lede">
+          Machine-readable truth in <code>../</code> markdown and JSON. Designed pages here for humans.
+          Data wins when the two disagree. Start with Canon.
+        </p>
+      </section>
+
+      <div class="grid grid-3">
+        <article class="card toc">
+          <h2 style="margin-top: 0">Engineers / agents</h2>
+          <ol>
+            <li><a href="../CANON.md">CANON.md</a></li>
+            <li><a href="../booking.d.ts">booking.d.ts</a></li>
+            <li><a href="../tokens.json">tokens.json</a></li>
+            <li><a href="../capability-matrix.md">capability-matrix.md</a></li>
+            <li><a href="../contracts-states.md">contracts-states.md</a></li>
+            <li><a href="../INDEX.md">INDEX.md</a></li>
+          </ol>
+        </article>
+        <article class="card toc">
+          <h2 style="margin-top: 0">Founder / marketer</h2>
+          <ol>
+            <li><a href="canon.html">Canon (designed)</a></li>
+            <li><a href="surfaces-marketing.html">Surfaces — Marketing</a></li>
+            <li><a href="surfaces-product.html">Surfaces — Product</a></li>
+            <li><a href="surfaces-reach.html">Surfaces — Reach</a></li>
+            <li><a href="narrative.html">Narrative</a></li>
+          </ol>
+        </article>
+        <article class="card toc">
+          <h2 style="margin-top: 0">Hire / investor</h2>
+          <ol>
+            <li><a href="canon.html">Canon — one page</a></li>
+            <li><a href="business-case.html">Business case</a></li>
+            <li><a href="../later.md">Later (deferred)</a></li>
+            <li><a href="../SOURCE.md">SOURCE provenance</a></li>
+          </ol>
+        </article>
+      </div>
+
+      <h2>Designed pages</h2>
+      <div class="card">
+        <table>
+          <thead>
+            <tr>
+              <th>Page</th>
+              <th>Tier</th>
+              <th>Pairs with</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="canon.html">Canon</a></td>
+              <td>0</td>
+              <td><code>CANON.md</code></td>
+            </tr>
+            <tr>
+              <td><a href="design-system.html">Design system</a></td>
+              <td>1</td>
+              <td><code>design-system.md</code>, <code>tokens.json</code></td>
+            </tr>
+            <tr>
+              <td><a href="capability-lifecycle.html">Capability &amp; lifecycle</a></td>
+              <td>1</td>
+              <td><code>capability-matrix.md</code>, <code>lifecycle.md</code>, <code>roles-permissions.md</code>, <code>trust-rules.md</code></td>
+            </tr>
+            <tr>
+              <td><a href="contracts-states.html">Contracts &amp; states</a></td>
+              <td>1</td>
+              <td><code>contracts-states.md</code>, <code>content-rules.md</code></td>
+            </tr>
+            <tr>
+              <td><a href="surfaces-marketing.html">Surfaces — Marketing</a></td>
+              <td>2</td>
+              <td>Home, Why</td>
+            </tr>
+            <tr>
+              <td><a href="surfaces-product.html">Surfaces — Product</a></td>
+              <td>2</td>
+              <td>Book, Bookings, Calendar, Stats</td>
+            </tr>
+            <tr>
+              <td><a href="surfaces-reach.html">Surfaces — Reach</a></td>
+              <td>2</td>
+              <td>STUDIO launch posts</td>
+            </tr>
+            <tr>
+              <td><a href="surfaces-identity.html">Surfaces — Identity</a></td>
+              <td>2</td>
+              <td>Wordmark, AssetMark</td>
+            </tr>
+            <tr>
+              <td><a href="narrative.html">Narrative</a></td>
+              <td>3</td>
+              <td><code>narrative.md</code></td>
+            </tr>
+            <tr>
+              <td><a href="business-case.html">Business case</a></td>
+              <td>3</td>
+              <td><code>business-case.md</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="footer-note">
+        Derived from product commit documented in <a href="../SOURCE.md">SOURCE.md</a>. Open decisions live in
+        <a href="../INDEX.md">INDEX.md</a>.
+      </p>
+    </main>
+    <script src="shared.js"></script>
+  </body>
+</html>

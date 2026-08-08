@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Capability &amp; lifecycle · bokaNu brand pack</title>
+    <link rel="stylesheet" href="shared.css" />
+  </head>
+  <body>
+    <header class="pack-nav">
+      <div class="pack-nav__inner">
+        <a class="wordmark" href="index.html">boka<span>Nu</span> pack</a>
+        <nav class="pack-nav__links" aria-label="Pack">
+          <a href="canon.html">Canon</a>
+          <a href="design-system.html">Design</a>
+          <a href="capability-lifecycle.html">Capability</a>
+          <a href="contracts-states.html">Contracts</a>
+          <a href="surfaces-product.html">Surfaces</a>
+          <a href="narrative.html">Narrative</a>
+          <a href="business-case.html">Business</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <p class="eyebrow">Tier 1 · Capability, lifecycle, roles, trust</p>
+        <h1>What we may claim</h1>
+        <p class="lede">
+          Every marketing line must map to a matrix cell. Lifecycle has no human queue — writes are immediate or
+          refused.
+        </p>
+      </section>
+
+      <h2>Capability snapshot</h2>
+      <article class="card" style="overflow-x: auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Node</th>
+              <th>Serverless</th>
+              <th>Local</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Shared multi-device truth</td>
+              <td>yes</td>
+              <td>no</td>
+              <td>no</td>
+            </tr>
+            <tr>
+              <td>Create booking + conflict block</td>
+              <td>yes</td>
+              <td>conditional</td>
+              <td>yes (this browser)</td>
+            </tr>
+            <tr>
+              <td>Cancel any (confirm)</td>
+              <td>yes</td>
+              <td>conditional</td>
+              <td>yes</td>
+            </tr>
+            <tr>
+              <td>Login / ownership lock</td>
+              <td>no</td>
+              <td>no</td>
+              <td>no</td>
+            </tr>
+            <tr>
+              <td>Billing tiers</td>
+              <td>no</td>
+              <td>no</td>
+              <td>no</td>
+            </tr>
+            <tr>
+              <td>Email / push</td>
+              <td>no</td>
+              <td>no</td>
+              <td>no</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="micro muted">Full grid: <a href="../capability-matrix.md">capability-matrix.md</a></p>
+      </article>
+
+      <h2>Lifecycle</h2>
+      <article class="card small muted">
+        <code>form_draft → validating → saving → on_board → cancel_confirm → deleted</code>
+        <p>
+          Rejected stays on the form with named conflicts. API down → honest local path + amber banner. Poll ~5s
+          in shared mode — not websocket realtime. Nothing waits on a person.
+        </p>
+      </article>
+
+      <h2>Roles</h2>
+      <div class="grid grid-2">
+        <article class="card">
+          <h3 style="margin-top: 0">Board participant</h3>
+          <p class="small muted">Only role. View, create, cancel any, export CSV. No edit-in-place.</p>
+        </article>
+        <article class="card">
+          <h3 style="margin-top: 0">Does not exist</h3>
+          <p class="small muted">Admin, asset owner, authenticated user, share-token guest.</p>
+        </article>
+      </div>
+
+      <h2>Trust rules</h2>
+      <div class="grid grid-3">
+        <article class="card small muted">
+          <span class="chip chip-ok">Shared</span>
+          <p>Say everyone on this server sees the same bookings.</p>
+        </article>
+        <article class="card small muted">
+          <span class="chip chip-caution">Local</span>
+          <p>Amber caution — this browser only. Never market as synced.</p>
+        </article>
+        <article class="card small muted">
+          <span class="chip chip-ok">Absence</span>
+          <p>“Clear today” / “Quiet board” — never a mute grey fake booking.</p>
+        </article>
+      </div>
+
+      <p class="footer-note">
+        <a href="../lifecycle.md">lifecycle.md</a> · <a href="../roles-permissions.md">roles-permissions.md</a> ·
+        <a href="../trust-rules.md">trust-rules.md</a>
+      </p>
+    </main>
+    <script src="shared.js"></script>
+  </body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Canon · bokaNu brand pack</title>
+    <link rel="stylesheet" href="shared.css" />
+  </head>
+  <body>
+    <header class="pack-nav">
+      <div class="pack-nav__inner">
+        <a class="wordmark" href="index.html">boka<span>Nu</span> pack</a>
+        <nav class="pack-nav__links" aria-label="Pack">
+          <a href="canon.html">Canon</a>
+          <a href="design-system.html">Design</a>
+          <a href="capability-lifecycle.html">Capability</a>
+          <a href="contracts-states.html">Contracts</a>
+          <a href="surfaces-product.html">Surfaces</a>
+          <a href="narrative.html">Narrative</a>
+          <a href="business-case.html">Business</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <p class="eyebrow">Tier 0 · Canon</p>
+        <h1>Absolutes</h1>
+        <p class="lede">
+          One page. Same truth as <code>CANON.md</code>. Drafts need founder confirmation before canon lock.
+        </p>
+      </section>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <h2 style="margin-top: 0">Positioning</h2>
+          <p class="muted small">
+            For ops-minded teammates in small offices (about 10–80 people), <strong>bokaNu</strong> is the
+            shared-resource booking board — rooms, desks, gear, vehicles, parking — <strong>because</strong>
+            whiteboards get erased, Slack threads scroll away, and calendar room-finders ignore everything that
+            is not a meeting room.
+          </p>
+        </article>
+        <article class="card">
+          <h2 style="margin-top: 0">The enemy <span class="chip chip-draft">draft</span></h2>
+          <p class="muted small">
+            <strong>The erased board</strong> — hallway claims and overnight wipes that leave nobody sure what
+            is free.
+          </p>
+        </article>
+      </div>
+
+      <h2>Two promises</h2>
+      <div class="grid grid-2">
+        <article class="card">
+          <p class="micro chip chip-ok">Functional</p>
+          <p class="small muted" style="margin: 0.75rem 0 0">
+            On one running server, a booking you confirm is visible to colleagues within seconds, and overlapping
+            slots on the same asset are refused before write.
+          </p>
+        </article>
+        <article class="card">
+          <p class="micro chip chip-ok">Emotional</p>
+          <p class="small muted" style="margin: 0.75rem 0 0">
+            You can trust the board more than the hallway — without creating an account.
+          </p>
+        </article>
+      </div>
+
+      <h2>Decision filter</h2>
+      <article class="panel-pine">
+        <p style="margin: 0; font-family: var(--font-display); font-size: 1.35rem">
+          Would a junior on a Friday still know who has this asset, without asking in Slack?
+        </p>
+        <p class="muted small" style="margin: 0.75rem 0 0">If no, it does not ship.</p>
+      </article>
+
+      <h2>Hard gates</h2>
+      <article class="card">
+        <ol class="small muted">
+          <li>Non-empty trimmed <code>bookedBy</code></li>
+          <li><code>assetId</code>, <code>date</code>, <code>startTime</code>, <code>duration</code> valid</li>
+          <li><code>date</code> ≥ today</li>
+          <li>No overlap on same asset + date</li>
+          <li>Write path succeeds (shared API or honest local fallback)</li>
+          <li>Failures speak in words — never a silent fake success</li>
+        </ol>
+      </article>
+
+      <h2>Never-list <span class="chip chip-draft">draft</span></h2>
+      <article class="card">
+        <ul class="small muted">
+          <li>Never require login for the v1 shared board</li>
+          <li>Never claim local-only mode is office-wide truth</li>
+          <li>Never invent social proof or usage stats</li>
+          <li>Never publish fake pricing tiers</li>
+          <li>Never show blank busy states that look like bookings</li>
+          <li>Never cancel without confirmation</li>
+          <li>Never position as a full workplace suite</li>
+          <li>Never invent board activity to look busy</li>
+        </ul>
+      </article>
+
+      <h2>Trust · Colour · Voice</h2>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3 style="margin-top: 0">Trust</h3>
+          <p class="small muted">
+            Shared and local modes are named. Conflicts name who and when. Absence uses words (“Clear today”,
+            “Quiet board”). Anyone can cancel — do not claim locks.
+          </p>
+        </article>
+        <article class="card">
+          <h3 style="margin-top: 0">Colour</h3>
+          <p class="small muted">
+            Mist canvas, ink text, pine action, amber caution, red only for destroy. Amber never means success.
+          </p>
+        </article>
+        <article class="card">
+          <h3 style="margin-top: 0">Voice</h3>
+          <p class="small muted">
+            Owned: board, clear today, on the board, name only. Forbidden: Empower, Unlock, The future of…,
+            fabricated proof.
+          </p>
+        </article>
+      </div>
+
+      <p class="footer-note">Source twin: <a href="../CANON.md">../CANON.md</a></p>
+    </main>
+    <script src="shared.js"></script>
+  </body>
+</html>

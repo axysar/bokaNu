@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Design system · bokaNu brand pack</title>
+    <link rel="stylesheet" href="shared.css" />
+  </head>
+  <body>
+    <header class="pack-nav">
+      <div class="pack-nav__inner">
+        <a class="wordmark" href="index.html">boka<span>Nu</span> pack</a>
+        <nav class="pack-nav__links" aria-label="Pack">
+          <a href="canon.html">Canon</a>
+          <a href="design-system.html">Design</a>
+          <a href="capability-lifecycle.html">Capability</a>
+          <a href="contracts-states.html">Contracts</a>
+          <a href="surfaces-product.html">Surfaces</a>
+          <a href="narrative.html">Narrative</a>
+          <a href="business-case.html">Business</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <p class="eyebrow">Tier 1 · Design system</p>
+        <h1>Values you can check</h1>
+        <p class="lede">
+          Hex lives in <code>tokens.json</code> (from <code>globals.css</code>). Premium here means rationing —
+          not new effects.
+        </p>
+      </section>
+
+      <h2>Art direction</h2>
+      <div class="grid grid-2">
+        <article class="card small muted">Mist + grain always; flat white full-bleed fails.</article>
+        <article class="card small muted">Pine = action; amber = caution only.</article>
+        <article class="card small muted">Fraunces for titles; Figtree for UI — jobs do not swap.</article>
+        <article class="card small muted">One loud thing per screen; availability chip stays on cards.</article>
+      </div>
+
+      <h2>Colour</h2>
+      <div class="swatch-row">
+        <div class="swatch">
+          <div class="swatch__chip" style="background: #eef3f0"></div>
+          <div class="swatch__meta"><strong>bg</strong><br />#eef3f0 · mist</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__chip" style="background: #0f1a17"></div>
+          <div class="swatch__meta" style="color: #0f1a17"><strong>text</strong><br />#0f1a17 · ink</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__chip" style="background: #1a3c34"></div>
+          <div class="swatch__meta"><strong>primary</strong><br />#1a3c34 · pine</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__chip" style="background: #8a5a1e"></div>
+          <div class="swatch__meta"><strong>caution</strong><br />#8a5a1e · amber</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__chip" style="background: #b91c1c"></div>
+          <div class="swatch__meta"><strong>danger</strong><br />#b91c1c</div>
+        </div>
+      </div>
+      <p class="small muted">Contrast estimates: ink on mist ≫ AA; muted on mist ~AA. Measure before certifying.</p>
+
+      <h2>Type</h2>
+      <article class="card">
+        <p style="font-family: var(--font-display); font-size: 2.5rem; margin: 0">Fraunces — Book the room</p>
+        <p style="font-family: var(--font-sans); margin: 0.75rem 0 0" class="muted">
+          Figtree — Name, time, duration. Conflicts blocked before the hallway finds out.
+        </p>
+        <p class="micro muted">Scale: display 3.5rem → micro 0.75rem. Product floor 0.75rem.</p>
+      </article>
+
+      <h2>Shape · Depth · Motion</h2>
+      <div class="grid grid-3">
+        <article class="card small muted">
+          <strong>Shape</strong><br />sm / md / lg only. Cards read at lg; controls act at md; chips at sm.
+        </article>
+        <article class="card small muted">
+          <strong>Depth</strong><br />One soft shadow. Hairlines. Upper pine + amber light. Grain ~0.35.
+        </article>
+        <article class="card small muted">
+          <strong>Motion</strong><br />fast 200ms · calm 350ms · ceremony = booking confirmed only. Reduced-motion
+          kills motion.
+        </article>
+      </div>
+
+      <h2>Signature</h2>
+      <div class="grid grid-2">
+        <article class="mock">
+          <div style="display: flex; justify-content: space-between; gap: 1rem">
+            <div
+              style="
+                width: 3rem;
+                height: 3rem;
+                border-radius: 0.75rem;
+                background: #eef5f1;
+                color: #1a3c34;
+                display: grid;
+                place-items: center;
+                font-family: var(--font-display);
+                font-weight: 600;
+              "
+            >
+              R
+            </div>
+            <span class="chip chip-ok">Clear today</span>
+          </div>
+          <p class="mock__title" style="margin-top: 1rem">Meeting Room A</p>
+          <p class="small muted">Floor 1 · seats 8</p>
+        </article>
+        <article class="mock">
+          <p class="wordmark" style="font-size: 2rem">boka<span>Nu</span></p>
+          <p class="small muted">
+            Chip encodes today’s truth. Pine <strong>Nu</strong> marks immediacy. Do not spend ceremony on every
+            save — only “It’s on the board.”
+          </p>
+        </article>
+      </div>
+
+      <p class="footer-note">
+        <a href="../tokens.json">tokens.json</a> · <a href="../design-system.md">design-system.md</a>
+      </p>
+    </main>
+    <script src="shared.js"></script>
+  </body>
+</html>
