@@ -6,9 +6,10 @@ export const runtime = 'nodejs';
 
 export async function DELETE(
   _request: Request,
-  context: { params: { id: string } }
+  context: { params: Promise<{ id: string }> }
 ) {
-  const result = await deleteBooking(context.params.id);
+  const { id } = await context.params;
+  const result = await deleteBooking(id);
   if (!result.ok) {
     return NextResponse.json({ error: result.error }, { status: 404 });
   }
