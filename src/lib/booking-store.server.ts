@@ -1,3 +1,4 @@
+import { randomUUID } from 'crypto';
 import { promises as fs } from 'fs';
 import path from 'path';
 import { Booking, findConflicts, todayISO } from '@/lib/data';
@@ -5,6 +6,15 @@ import { createBookingId, createSeedBookings } from '@/lib/bookings';
 
 const DATA_DIR = path.join(process.cwd(), 'data');
 const DATA_FILE = path.join(DATA_DIR, 'bookings.json');
+const server = globalThis as typeof globalThis & { bokaNuStoreQueue?: Promise<void> };
+
+function withStoreLock<T>(operation: () => Promise<T>): Promise<T> {
+  const result = (server.bokaNuStoreQueue ?? Promise.resolve()).then(operation);
+  // All route bundles in this Node process share the file. A failed operation
+  // must release the next queued operation too.
+  server.bokaNuStoreQueue = result.then(() => undefined, () => undefined);
+  return result;
+}
 
 async function ensureStore(): Promise<Booking[]> {
   try {
@@ -12,24 +22,34 @@ async function ensureStore(): Promise<Booking[]> {
     const parsed = JSON.parse(raw) as Booking[];
     if (!Array.isArray(parsed)) throw new Error('invalid');
     return parsed;
-  } catch {
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
     const seed = createSeedBookings();
-    await fs.mkdir(DATA_DIR, { recursive: true });
-    await fs.writeFile(DATA_FILE, JSON.stringify(seed, null, 2), 'utf8');
+    await writeStore(seed);
     return seed;
   }
 }
 
 async function writeStore(bookings: Booking[]): Promise<void> {
   await fs.mkdir(DATA_DIR, { recursive: true });
-  await fs.writeFile(DATA_FILE, JSON.stringify(bookings, null, 2), 'utf8');
+  const temporaryFile = path.join(DATA_DIR, `.${randomUUID()}.tmp`);
+  try {
+    await fs.writeFile(temporaryFile, JSON.stringify(bookings, null, 2), 'utf8');
+    await fs.rename(temporaryFile, DATA_FILE);
+  } finally {
+    await fs.rm(temporaryFile, { force: true });
+  }
 }
 
-export async function listBookings(): Promise<Booking[]> {
-  return ensureStore();
+export function listBookings(): Promise<Booking[]> {
+  return withStoreLock(ensureStore);
 }
 
-export async function createBooking(
+export function createBooking(input: Omit<Booking, 'id'>) {
+  return withStoreLock(() => saveBooking(input));
+}
+
+async function saveBooking(
   input: Omit<Booking, 'id'>
 ): Promise<{ ok: true; booking: Booking } | { ok: false; error: string; conflicts?: Booking[] }> {
   if (!input.bookedBy?.trim()) {
@@ -70,7 +90,11 @@ export async function createBooking(
   return { ok: true, booking };
 }
 
-export async function deleteBooking(
+export function deleteBooking(id: string) {
+  return withStoreLock(() => removeBooking(id));
+}
+
+async function removeBooking(
   id: string
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   const bookings = await ensureStore();
